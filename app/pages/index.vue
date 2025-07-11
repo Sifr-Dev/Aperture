@@ -104,10 +104,19 @@ useSeoMeta({
 
     <section class="results" aria-labelledby="results-heading">
       <div class="results__head">
-        <h2 id="results-heading" class="results__count" role="status" aria-live="polite" aria-atomic="true">
+        <h2 id="results-heading" class="results__count">
           <strong>{{ countLabel }}</strong>
           <span v-if="query.q" class="sr-only"> matching “{{ query.q }}”</span>
         </h2>
+        <p
+          id="results-live"
+          class="sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {{ countLabel }}<template v-if="query.q"> matching “{{ query.q }}”</template>
+        </p>
         <p class="results__hint" aria-hidden="true">
           {{ filtersActive ? 'Deep-linkable filter state' : 'Ordered by recent cycle' }}
         </p>

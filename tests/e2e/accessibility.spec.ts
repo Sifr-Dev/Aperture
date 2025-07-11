@@ -28,9 +28,10 @@ test.describe('accessibility', () => {
       page.getByRole('group', { name: 'Status' }).getByRole('checkbox', { name: /^Research/ })
     ).toBeVisible()
 
-    const liveRegion = page.locator('#results-heading')
+    const liveRegion = page.locator('#results-live')
     await expect(liveRegion).toHaveAttribute('role', 'status')
     await expect(liveRegion).toHaveAttribute('aria-live', 'polite')
+    await expect(page.getByRole('heading', { level: 2, name: /entries/ })).toBeVisible()
   })
 
   test('method page has no automated accessibility violations', async ({ page }) => {
