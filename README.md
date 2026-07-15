@@ -16,7 +16,7 @@ It is a frontend for curated metadata. It is not a project tracker, and it does 
 
 - **Server rendering.** `/` and `/projects/[slug]` return the filtered content in the first HTML response. Proof: `tests/e2e/home.spec.ts` — *"a deep link renders the filtered result in the first HTML response"*; `tests/e2e/detail.spec.ts` — *"server-renders a deep link with structured content"*.
 - **Validated local dataset.** `server/data/projects.json` is checked at import time (unique slugs, known disciplines and statuses, plate range, dates). A malformed dataset fails instead of shipping an empty index. Proof: `shared/utils/catalogue.ts` (`parseCatalogueDataset`), `tests/unit/catalogue.spec.ts`.
-- **URL-state search and filters.** `q`, `discipline`, `status` and `sort` are parsed, canonicalised and bounded; unknown values are discarded. Proof: `app/composables/useCatalogueQueryState.ts`, `shared/utils/catalogue.ts`, 33 unit tests.
+- **URL-state search and filters.** `q`, `discipline`, `status` and `sort` are parsed, canonicalised and bounded; unknown values are discarded, and a facet click during the search debounce keeps the typed query. Proof: `app/composables/useCatalogueQueryState.ts`, `shared/utils/catalogue.ts`, 33 unit tests, `home.spec.ts` — *"a facet click during the search debounce keeps the typed query"*.
 - **Deep links, back/forward, sort.** Facet changes push history, typing replaces the current entry, and back/forward restore the controls and the result list. Proof: `tests/e2e/home.spec.ts` — *"browser back and forward restore the filter state"*, *"sorting rewrites the URL and reorders the list"*.
 - **Detail pages.** Each of the 27 entries has a stable `/projects/<slug>` route with fact sheet, generated plate, adjacent-entry pager, JSON-LD, and a back link that preserves the originating filter set. Proof: `app/pages/projects/[slug].vue`, `server/api/projects/[slug].get.ts`, `tests/e2e/detail.spec.ts`.
 - **Accessibility.** Landmarks, one `h1` per page, skip link, visible focus rings, labelled search/facets/sort, live result count, focus moved to the new `h1` after client navigation, and `prefers-reduced-motion` handling. Axe runs against `/`, `/method`, `/projects/phantom` and the 404 page with the WCAG 2.0/2.1 A+AA rule sets; a keyboard-only test drives search, filtering, opening an entry and returning. A dedicated reduced-motion spec emulates the preference before the first navigation and asserts that every element's computed transition and animation duration is at most 0.001 s, that `scroll-behavior` is `auto`, and that the skip link and client navigation still work. Proof: `tests/e2e/accessibility.spec.ts`, `tests/e2e/keyboard.spec.ts`, `tests/e2e/reduced-motion.spec.ts`, `tests/unit/contrast.spec.ts`.
@@ -57,9 +57,9 @@ Observed on 2025-01-06 on the machine described under [Performance](#performance
 | `bun run lint` | pass, 0 problems |
 | `bun run typecheck` | pass (`nuxt typecheck`, strict + `noUncheckedIndexedAccess`) |
 | `bun run test` | **33 passed** in 2 files (`catalogue.spec.ts` 21, `contrast.spec.ts` 12) |
-| `bun run build` | pass; client 259.08 kB (94.08 kB gzip), server 131.54 kB |
-| `bun run test:e2e` | **68 passed** — 32 scenarios in both desktop Chromium 1280×900 and Pixel 7 emulation, plus 4 mobile-only layout scenarios (390×844, 844×390) |
-| `bun run perf` | **PASS** — LCP median **48 ms** (44–68), CLS median **0** |
+| `bun run build` | pass; client 259.08 kB (94.07 kB gzip), server 131.56 kB |
+| `bun run test:e2e` | **70 passed** — 33 scenarios in both desktop Chromium 1280×900 and Pixel 7 emulation, plus 4 mobile-only layout scenarios (390×844, 844×390) |
+| `bun run perf` | **PASS** — LCP median **48 ms** (48–64), CLS median **0** |
 | `PERF_CPU_THROTTLE=4 bun run perf` | **PASS** — LCP median **132 ms** (132–136), CLS median **0** |
 
 The E2E suite covers six spec files: `home`, `detail`, `accessibility`, `keyboard`, `reduced-motion` and `mobile`. Axe is run with `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa`.
@@ -75,7 +75,7 @@ Real measurements from `scripts/perf-budget.mjs`, not estimates and not field da
 
 | Run | LCP median (min–max) | CLS median (max) | FCP median | TTFB median |
 | --- | --- | --- | --- | --- |
-| No throttling | **48 ms** (44–68) | **0** (0) | 48 ms | 8.7 ms |
+| No throttling | **48 ms** (48–64) | **0** (0) | 48 ms | 7.7 ms |
 | CPU 4× | **132 ms** (132–136) | **0** (0) | 132 ms | 7.9 ms |
 
 The LCP element in both runs is the page `h1`. The budget is enforced on the median of five samples: `LCP > 2500 ms` or `CLS > 0.1` fails the script and CI.
