@@ -6,7 +6,7 @@ const props = defineProps<{ error: NuxtError }>()
 const isNotFound = computed(() => props.error.statusCode === 404)
 
 useHead({
-  title: isNotFound.value ? 'Not found — Aperture' : 'Error — Aperture'
+  title: isNotFound.value ? 'Not found · Aperture' : 'Error · Aperture'
 })
 </script>
 
@@ -14,7 +14,7 @@ useHead({
   <NuxtLayout>
     <div class="page-shell error-shell">
       <p class="error-code">
-        {{ error.statusCode }} — {{ isNotFound ? 'No such entry' : 'Request failed' }}
+        {{ error.statusCode }} · {{ isNotFound ? 'No such entry' : 'Request failed' }}
       </p>
       <h1 class="error-title">
         {{ isNotFound ? 'Outside the index.' : 'Nothing developed.' }}

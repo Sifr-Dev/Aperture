@@ -2,7 +2,7 @@
   "name": "aperture",
   "version": "1.0.0",
   "private": true,
-  "description": "Aperture \u2014 an SSR editorial index of the Sifr engineering catalogue.",
+  "description": "Aperture: an SSR editorial index of the Sifr engineering catalogue.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -27,19 +27,19 @@
   "dependencies": {
     "nuxt": "^4.5.2",
     "vue": "^3.5.42",
-    "vue-router": "^5.3.0"
+    "vue-router": "^5.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.1-20a98d8.0",
     "@eslint/js": "^9.39.5",
-    "@playwright/test": "^1.63.0-alpha-2025-01-06",
-    "@types/node": "^24.13.3",
+    "@playwright/test": "^1.64.0-alpha-2025-01-06",
+    "@types/node": "^24.13.4",
     "eslint": "^9.39.5",
-    "eslint-plugin-vue": "^10.10.0",
+    "eslint-plugin-vue": "^10.11.0",
     "globals": "^16.5.0",
     "sharp": "^0.35.4",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.68.1-alpha.0",
+    "typescript-eslint": "^8.70.1-alpha.0",
     "vitest": "^3.2.7",
     "vue-eslint-parser": "^10.4.1",
     "vue-tsc": "^3.3.11"

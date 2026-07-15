@@ -39,9 +39,9 @@ const backLabel = computed(() => {
 })
 
 useSeoMeta({
-  title: `${detail.value.project.name} — Aperture`,
+  title: `${detail.value.project.name} · Aperture`,
   description: detail.value.project.summary,
-  ogTitle: `${detail.value.project.name} — Aperture`,
+  ogTitle: `${detail.value.project.name} · Aperture`,
   ogDescription: detail.value.project.summary,
   ogType: 'article'
 })

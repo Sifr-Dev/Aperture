@@ -27,7 +27,7 @@ const ticks = computed(() =>
     role="img"
     :aria-label="`Generated study plate for ${name}`"
   >
-    <title>{{ name }} — catalogue plate {{ String(plate).padStart(2, '0') }}</title>
+    <title>{{ name }} · catalogue plate {{ String(plate).padStart(2, '0') }}</title>
 
     <g stroke="rgba(236,234,228,0.18)" stroke-width="1" fill="none">
       <line x1="24" y1="24" x2="56" y2="24" />
