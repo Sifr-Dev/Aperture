@@ -1107,6 +1107,9 @@ h1[tabindex='-1']:focus {
 }
 
 .site-footer a {
+  display: inline-block;
+  /* 24px minimum target height (WCAG 2.2 SC 2.5.8); the text alone is 18px. */
+  padding-block: 0.3rem;
   color: var(--paper-dim);
   text-decoration: none;
 }
@@ -1170,6 +1173,10 @@ h1[tabindex='-1']:focus {
 
   .search-actions {
     padding-bottom: 0;
+  }
+
+  .search-field__hint {
+    display: none;
   }
 
   .filter-row {
