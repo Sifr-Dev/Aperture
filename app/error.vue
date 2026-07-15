@@ -21,8 +21,8 @@ useHead({
       </h1>
       <p class="error-copy">
         <template v-if="isNotFound">
-          This address does not correspond to a catalogue entry. The index has 27 projects and
-          every valid entry is linked from the first page.
+          This address does not correspond to a catalogue entry. Every valid entry is linked
+          from the index, and the index is the only way into the catalogue.
         </template>
         <template v-else>
           The catalogue could not be rendered. This is a server-side failure, not an empty
