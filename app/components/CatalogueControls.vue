@@ -76,8 +76,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', focusSearch))
           @input="onInput"
         />
         <p id="search-note" class="sr-only">
-          Results update as you type and are stored in the address bar. Press Enter to add the
-          search to your browser history.
+          Results update as you type and are stored in the address bar. Press Enter to commit the
+          search immediately.
         </p>
       </div>
 
