@@ -2,53 +2,44 @@
 
 # Aperture
 
-**فهرس مُصيَّر على الخادم، يعطي الأولوية للوحة المفاتيح، لكتالوج Negative الهندسي — 27 مدخلًا منسَّقًا، وبحث ومرشّحات قابلة للعنونة عبر URL، وصفحات تفاصيل ذات روابط عميقة.**
-
-<img src="assets/negative-mark.svg" alt="Negative" width="64" height="64">
-
 [English](README.md) | **العربية**
 
 [![CI](https://github.com/Sifr-Dev/Aperture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sifr-Dev/Aperture/actions/workflows/ci.yml)
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4-00DC82)](https://nuxt.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ECEAE4)](./LICENSE)
 
+فهرس سريع يعتمد لوحة المفاتيح لكتالوج هندسي منتقى (27 مدخلًا حاليًا). البحث
+والمرشحات والترتيب في الرابط نفسه، فكل عرض رابط يبقى بعد إعادة التحميل والرجوع
+والتقدم. تُولَّد الصفحات على الخادم.
+
+يعرض بيانات وصفية منتقاة فقط. ليس أداة تتبع مشاريع ولا يعرض بيانات حية عن
+المشاريع المدرجة.
+
+يتطلب Node 22 أو أحدث وBun 1.4. مبني بـ Nuxt 4.
+
 ## ما هو
 
 Aperture تطبيق Nuxt 4 فوق كتالوج JSON محلي ومُتحقَّق منه. تُصيَّر الصفحة
 الرئيسية ومسارات التفاصيل على الخادم؛ ويعيش البحث ومرشّحات التخصّص والحالة وترتيب
 العرض في الـ URL، فالفهرس المُرَشَّح رابط عميق حقيقي يصمد أمام إعادة التحميل
-والترطيب (hydration) وزرَّي الرجوع والتقدّم في المتصفح. والواجهة فهرس تحريري
-بلونَي الأوبسيديان والفضة (`#050506`، `#ECEAE4`، ولون تمييز واحد متحفّظ) مبني من
-صفوف وخطوط طباعية لا من شبكة بطاقات، بلا صور جاهزة وبلا حركة زخرفية.
-
-Aperture واجهة أمامية لبيانات وصفية منسَّقة. وهو ليس متتبّع مشاريع، ولا يُبلّغ عن
-قياسات حيّة للمشاريع التي يسردها.
+والترطيب (hydration) وزرَّي الرجوع والتقدّم في المتصفح.
 
 ## القدرات الحالية
 
 - **التصيير على الخادم.** `/` و`/projects/[slug]` يُعيدان المحتوى المُرَشَّح في
-  أول استجابة HTML. الإثبات: `tests/e2e/home.spec.ts` — *"a deep link renders the
-  filtered result in the first HTML response"*؛ `tests/e2e/detail.spec.ts` —
-  *"server-renders a deep link with structured content"*.
+  أول استجابة HTML.
 - **مجموعة بيانات محلية مُتحقَّق منها.** يُفحص `server/data/projects.json` عند
   الاستيراد (معرّفات فريدة، وتخصّصات وحالات معروفة، ونطاق الصفائح، والتواريخ).
-  ومجموعة بيانات مشوّهة تفشل بدل أن تُشحن فهرسًا فارغًا. الإثبات:
-  `shared/utils/catalogue.ts` (`parseCatalogueDataset`)،
-  `tests/unit/catalogue.spec.ts`.
+  ومجموعة بيانات مشوّهة تفشل بدل أن تُشحن فهرسًا فارغًا.
 - **بحث ومرشّحات بحالة في الـ URL.** تُحلَّل `q` و`discipline` و`status` و`sort`
   وتُقنَّن وتُحدَّد بحدود؛ وتُهمَل القيم المجهولة، ونقرة المرشّح أثناء مهلة
-  (debounce) البحث تحتفظ بالنص المكتوب. الإثبات:
-  `app/composables/useCatalogueQueryState.ts`، `shared/utils/catalogue.ts`،
-  33 اختبارًا وحدويًا، و`home.spec.ts` — *"a facet click during the search
-  debounce keeps the typed query"*.
+  (debounce) البحث تحتفظ بالنص المكتوب.
 - **روابط عميقة، ورجوع/تقدّم، وترتيب.** تغييرات المرشّحات تدفع تاريخًا، والكتابة
   تستبدل المدخل الحالي، والرجوع/التقدّم يستعيدان عناصر التحكّم وقائمة النتائج.
-  الإثبات: `tests/e2e/home.spec.ts` — *"browser back and forward restore the
-  filter state"*، *"sorting rewrites the URL and reorders the list"*.
+.
 - **صفحات التفاصيل.** لكل مدخل من الـ 27 مسار ثابت `/projects/<slug>` مع ورقة
   حقائق، وصفيحة مُولَّدة، ومُتصفِّح للمدخلين المجاورين، وJSON-LD، ورابط رجوع يحافظ
-  على مجموعة المرشّحات الأصلية. الإثبات: `app/pages/projects/[slug].vue`،
-  `server/api/projects/[slug].get.ts`، `tests/e2e/detail.spec.ts`.
+  على مجموعة المرشّحات الأصلية.
 - **إمكانية الوصول.** معالم، و`h1` واحد لكل صفحة، ورابط تجاوز، وحلقات تركيز
   مرئية، وبحث ومرشّحات وترتيب معنونة، وعدّاد نتائج حيّ، ونقل التركيز إلى `h1`
   الجديد بعد التنقّل من العميل، ومعالجة `prefers-reduced-motion`. يعمل Axe على
@@ -56,33 +47,32 @@ Aperture واجهة أمامية لبيانات وصفية منسَّقة. وه�
   A+AA؛ واختبار باللوحة فقط يقود البحث والترشيح وفتح مدخل والعودة. ومواصفة مخصّصة
   للحركة المخفّفة تُحاكي التفضيل قبل أول تنقّل وتؤكّد أن مدة الانتقال والحركة
   المحسوبة لكل عنصر لا تزيد على 0.001 ثانية، وأن `scroll-behavior` هي `auto`، وأن
-  رابط التجاوز والتنقّل من العميل ما زالا يعملان. الإثبات:
-  `tests/e2e/accessibility.spec.ts`، `tests/e2e/keyboard.spec.ts`،
-  `tests/e2e/reduced-motion.spec.ts`، `tests/unit/contrast.spec.ts`.
+  رابط التجاوز والتنقّل من العميل ما زالا يعملان.
 - **تخطيط متجاوب.** تنطوي صفوف الفهرس إلى عمود واحد، وتمتلئ عناصر الترشيح
   بالعرض الكامل، وتتكدّس ورقة حقائق التفاصيل والمُتصفِّح عند عرض الهاتف. مختبر
   عند 1280×900 و390×844 و844×390 وملف Pixel 7؛ فحص تكبير 200% يؤكّد عدم وجود
   تمرير أفقي، ومواصفة الهاتف تؤكّد أن كل هدف تفاعلي مرئي لا يقلّ عن 24×24 بكسل
-  CSS (WCAG 2.2 SC 2.5.8). الإثبات: `tests/e2e/mobile.spec.ts`،
-  `tests/e2e/accessibility.spec.ts` — *"zoom to 200% keeps the page usable
-  without horizontal scrolling"*.
+  CSS (WCAG 2.2 SC 2.5.8).
 - **معالجة 404.** المعرّفات والمسارات المجهولة تُعيد HTTP 404 مع صفحة خطأ تبقى
-  داخل تخطيط الموقع، عند عرض المكتب والهاتف. الإثبات: `tests/e2e/detail.spec.ts`
-  — مجموعة *"not found"*؛ `tests/e2e/mobile.spec.ts` — *"detail stacks the fact
-  sheet and pager, and 404 stays in the viewport"*.
+  داخل تخطيط الموقع، عند عرض المكتب والهاتف.
 - **ميزانية أداء مخبرية مفروضة.** يقيس `bun run perf` قيمَي LCP وCLS على بناء
-  الإنتاج ويخرج برمز غير صفري فوق 2500 ms / 0.1. الإثبات:
-  `scripts/perf-budget.mjs`، `perf/latest.json` (يُولَّد وقت التشغيل).
+  الإنتاج ويخرج برمز غير صفري فوق 2500 ms / 0.1.
 - **CI.** التثبيت، والفحص (lint)، وفحص الأنواع، والاختبارات الوحدوية، والبناء،
-  وPlaywright E2E مع axe، وميزانية الأداء تعمل على GitHub Actions. الإثبات:
-  `.github/workflows/ci.yml`.
+  وPlaywright E2E مع axe، وميزانية الأداء تعمل على GitHub Actions.
+
+## التثبيت
+
+من المصدر:
+
+```sh
+git clone https://github.com/Sifr-Dev/Aperture.git
+cd Aperture
+bun install
+```
 
 ## البدء السريع
 
-يتطلّب Node ≥ 22 وBun 1.4.
-
 ```sh
-bun install
 bun run dev            # http://localhost:3000
 bun run build          # production SSR build in .output/
 bun run preview        # serve the production build
@@ -102,9 +92,6 @@ bun run verify               # lint, typecheck, unit, build, perf, e2e
 
 ## التحقق
 
-مرصود في 2025-01-06 على الجهاز الموصوف تحت [الأداء](#performance)، بـ Node
-26.13.1 / Bun 1.4.4:
-
 | الأمر | النتيجة |
 | --- | --- |
 | `bun run lint` | نجاح، 0 مشكلات |
@@ -122,7 +109,7 @@ bun run verify               # lint, typecheck, unit, build, perf, e2e
 <a id="performance"></a>
 ## الأداء
 
-قياسات حقيقية من `scripts/perf-budget.mjs`، ليست تقديرات ولا بيانات ميدانية.
+قياسات من `scripts/perf-budget.mjs` على جهاز Linux واحد. وهي أرقام مخبرية، لا بيانات ميدانية.
 
 - **العتاد:** AMD Ryzen 7 7435HS، 16 خيطًا، 15.4 GiB RAM، Linux x86_64.
 - **الحمل:** بناء الإنتاج (`.output/server/index.mjs`) يُخدَم على loopback؛
@@ -198,7 +185,7 @@ scripts/
 - غير منشور. يحتوي المستودع التطبيق وCI الخاص به؛ ولا استضافة عامة مُهيَّأة.
 - الصفائح المُولَّدة دراسات SVG مشتقّة من بذرة حتمية، وليست تصويرًا للمشاريع.
 
-## خطة العمل (غير مُنفَّذة)
+## ما لا يفعله
 
 لا شيء ممّا يلي موجود في هذا المستودع اليوم.
 
@@ -210,7 +197,7 @@ scripts/
 
 ## الترخيص
 
-MIT — راجع [LICENSE](./LICENSE). حقوق النشر 2026 Mohamed Salahi.
+MIT — راجع [LICENSE](./LICENSE). حقوق النشر 2026 Mohamed Salahy.
 
 [النسخة الإنجليزية](README.md)
 
