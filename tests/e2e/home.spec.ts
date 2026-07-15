@@ -27,6 +27,28 @@ test.describe('catalogue index', () => {
     await expect(page.locator('#results-heading')).toContainText('1 of 27 entries')
   })
 
+  test('a facet click during the search debounce keeps the typed query', async ({ page }) => {
+    await page.goto('/')
+
+    // Type and toggle in one task so the 180 ms debounce cannot fire first.
+    await page.evaluate(() => {
+      const input = document.querySelector<HTMLInputElement>('#catalogue-search')
+      const facet = document.querySelector<HTMLInputElement>(
+        'input[name="discipline"][value="interface"]'
+      )
+      if (!input || !facet) throw new Error('search controls are missing')
+      input.value = 'flac'
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+      facet.click()
+    })
+
+    await expect(page).toHaveURL(/[?&]q=flac\b/)
+    await expect(page).toHaveURL(/discipline=interface/)
+    await expect(page.getByLabel('Search entries')).toHaveValue('flac')
+    await expect(page.getByRole('checkbox', { name: /^Interface/ })).toBeChecked()
+    await expect(page.locator('ol[aria-label="Catalogue entries"] > li')).toHaveCount(1)
+  })
+
   test('a deep link renders the filtered result in the first HTML response', async ({
     page,
     request
