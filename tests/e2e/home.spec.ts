@@ -24,7 +24,7 @@ test.describe('catalogue index', () => {
     await expect(page).toHaveURL(/[?&]q=flac\b/)
     await expect(page.locator('ol[aria-label="Catalogue entries"] > li')).toHaveCount(1)
     await expect(page.locator('ol[aria-label="Catalogue entries"] > li')).toContainText('Nocturne')
-    await expect(page.locator('#results-heading')).toContainText('1 of 27 entries')
+    await expect(page.locator('#results-heading')).toContainText(`1 of ${dataset.length} entries`)
   })
 
   test('a facet click during the search debounce keeps the typed query', async ({ page }) => {
@@ -70,6 +70,27 @@ test.describe('catalogue index', () => {
     )
   })
 
+  test('a reload restores the controls and the filtered result from the URL', async ({ page }) => {
+    await page.goto('/?q=storage&discipline=data&sort=name')
+    const expected = expectedEntries({ q: 'storage', disciplines: ['data'] })
+
+    await expect(page.getByLabel('Search entries')).toHaveValue('storage')
+    await expect(page.getByRole('checkbox', { name: /Data/ })).toBeChecked()
+    await expect(page.getByLabel('Sort')).toHaveValue('name')
+
+    await page.reload()
+
+    await expect(page.getByLabel('Search entries')).toHaveValue('storage')
+    await expect(page.getByRole('checkbox', { name: /Data/ })).toBeChecked()
+    await expect(page.getByLabel('Sort')).toHaveValue('name')
+    await expect(page.locator('ol[aria-label="Catalogue entries"] > li')).toHaveCount(
+      expected.length
+    )
+    await expect(page.locator('#results-heading')).toContainText(
+      `${expected.length} of ${dataset.length} entries`
+    )
+  })
+
   test('discipline filter is applied, encoded in the URL and removable', async ({ page }) => {
     await page.goto('/')
     const expected = expectedEntries({ disciplines: ['data'] })
@@ -79,7 +100,9 @@ test.describe('catalogue index', () => {
     await expect(page.locator('ol[aria-label="Catalogue entries"] > li')).toHaveCount(
       expected.length
     )
-    await expect(page.locator('#results-heading')).toContainText(`${expected.length} of 27 entries`)
+    await expect(page.locator('#results-heading')).toContainText(
+      `${expected.length} of ${dataset.length} entries`
+    )
 
     const visibleNames = await page.locator('.entry__name').allTextContents()
     expect(visibleNames).not.toContain('Phantom')
@@ -146,7 +169,7 @@ test.describe('catalogue index', () => {
     await page.goto('/')
     await page.getByLabel('Search entries').fill('zzzz-no-such-project')
 
-    await expect(page.locator('#results-heading')).toContainText('0 of 27 entries')
+    await expect(page.locator('#results-heading')).toContainText(`0 of ${dataset.length} entries`)
     await expect(
       page.getByRole('heading', { level: 2, name: 'Nothing in the aperture.' })
     ).toBeVisible()
