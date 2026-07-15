@@ -43,7 +43,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       }
 
       const announcer = document.getElementById('route-announcer')
-      if (announcer) announcer.textContent = `${document.title} — page loaded`
+      if (announcer) announcer.textContent = `${document.title} · page loaded`
     })
   })
 })

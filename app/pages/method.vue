@@ -1,10 +1,10 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Method — Aperture',
+  title: 'Method · Aperture',
   description:
     'How Aperture is built and verified: SSR, URL-state search, accessibility checks and performance budgets.',
-  ogTitle: 'Method — Aperture',
-  ogDescription: 'What is measured, what is claimed and what is deliberately out of scope.'
+  ogTitle: 'Method · Aperture',
+  ogDescription: 'What is measured, what is lab data and what is out of scope.'
 })
 </script>
 
@@ -16,9 +16,9 @@ useSeoMeta({
     </div>
 
     <p class="page__lede">
-      Aperture is a production-shaped frontend for a local catalogue. It exists to demonstrate
-      server rendering, URL-addressable search, keyboard-first accessibility and enforced
-      performance budgets — with commands that fail when those properties regress.
+      Aperture is a server-rendered index for a local catalogue. It demonstrates
+      URL-addressable search, keyboard-first accessibility and enforced performance
+      budgets, with commands that fail when those properties regress.
     </p>
 
     <div class="method">
@@ -61,16 +61,7 @@ useSeoMeta({
       </section>
 
       <section>
-        <h2>Scope</h2>
-        <p>
-          This repository implements one application in Nuxt 4. There is no Angular or other
-          second-framework build here: shipping one without its own tests would be a claim without
-          evidence, so it is left out and stated as such in the README.
-        </p>
-      </section>
-
-      <section>
-        <h2>Honest limits</h2>
+        <h2>Limits</h2>
         <p>
           Catalogue entries are curated metadata, not live project telemetry. No benchmark figures
           from sibling projects are repeated here. LCP and CLS are lab measurements from one

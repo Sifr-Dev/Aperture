@@ -190,17 +190,17 @@ try {
   if (jsonOnly) {
     console.log(JSON.stringify(result, null, 2))
   } else {
-    console.log(`Aperture lab performance — ${result.measuredAt}`)
+    console.log(`Aperture lab performance: ${result.measuredAt}`)
     console.log(`Hardware: ${result.hardware.cpu} (${result.hardware.cores} threads), ${result.hardware.memoryGiB} GiB RAM`)
     console.log(`Method: production build, headless Chromium, 1280x900, ${result.throttling}, ${result.samples} samples + 1 warm-up`)
     console.log(
-      `LCP: median ${result.lcp.medianMs} ms (min ${result.lcp.minMs}, max ${result.lcp.maxMs}) — budget ${BUDGET.lcpMs} ms`
+      `LCP: median ${result.lcp.medianMs} ms (min ${result.lcp.minMs}, max ${result.lcp.maxMs}); budget ${BUDGET.lcpMs} ms`
     )
     console.log(
-      `CLS: median ${result.cls.median} (max ${result.cls.max}) — budget ${BUDGET.cls}`
+      `CLS: median ${result.cls.median} (max ${result.cls.max}); budget ${BUDGET.cls}`
     )
     console.log(`FCP median ${result.paint.fcpMedianMs} ms, TTFB median ${result.paint.ttfbMedianMs} ms`)
-    console.log(result.pass ? 'Budget: PASS' : `Budget: FAIL — ${failures.join('; ')}`)
+    console.log(result.pass ? 'Budget: PASS' : `Budget: FAIL; ${failures.join('; ')}`)
   }
 
   process.exitCode = result.pass ? 0 : 1

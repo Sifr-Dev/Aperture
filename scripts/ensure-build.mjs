@@ -50,8 +50,8 @@ if (buildIsCurrent()) {
 
 console.log(
   existsSync(output)
-    ? '[aperture] source is newer than the build — rebuilding'
-    : '[aperture] no production build found — running nuxt build'
+    ? '[aperture] source is newer than the build; rebuilding'
+    : '[aperture] no production build found; running nuxt build'
 )
 
 const result = spawnSync('node', ['node_modules/nuxt/bin/nuxt.mjs', 'build'], {

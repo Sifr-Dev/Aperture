@@ -1,5 +1,5 @@
 /*
- * Negative design tokens — palette, type and motion contract for the Nuxt
+ * Sifr design tokens: palette, type and motion contract for the Nuxt
  * application. Keep this file free of layout.
  */
 
@@ -18,7 +18,7 @@
   --paper-dim: #9c988f;
   --paper-faint: #7f7c74;
 
-  /* Accent: #c83e2b is 4.05:1 on ink — graphics, rules and large display
+  /* Accent: #c83e2b is 4.05:1 on ink, for graphics, rules and large display
      type only. --accent-ink is 6.14:1 and is the text-safe variant. */
   --accent: #c83e2b;
   --accent-ink: #e2684f;
@@ -67,7 +67,7 @@
   --page-max: 76rem;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
 
-  /* Motion — short, linear-ish, never decorative */
+  /* Motion: short, linear-ish, never decorative */
   --motion-fast: 120ms;
   --motion-base: 180ms;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);

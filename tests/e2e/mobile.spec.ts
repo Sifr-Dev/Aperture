@@ -2,7 +2,7 @@ import { expectedEntries, expect, test } from './support'
 
 /**
  * Runs only in the `mobile-chromium` project (the desktop project ignores this
- * file). The viewport is pinned to 390x844 — narrower than the Pixel 7 profile —
+ * file). The viewport is pinned to 390x844, narrower than the Pixel 7 profile,
  * so the assertions describe a real phone layout rather than a scaled desktop.
  */
 const PHONE = { width: 390, height: 844 }

@@ -12,7 +12,7 @@
       "stack": ["Zig", "Vulkan", "Metal"],
       "summary": "A native surface, input and render-graph framework for applications that need direct control of the GPU.",
       "description": [
-        "Phantom owns the window, the surface and the frame graph. It exposes a small application model — windows, input events, draw passes — and leaves layout and widget policy to the application above it.",
+        "Phantom owns the window, the surface and the frame graph. It exposes a small application model, including windows, input events and draw passes, and leaves layout and widget policy to the application above it.",
         "The renderer is intentionally narrow: explicit passes, explicit resources, no hidden uploads. Applications that want a retained UI toolkit build one on top rather than inheriting one."
       ],
       "facts": [
