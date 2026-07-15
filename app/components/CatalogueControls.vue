@@ -135,9 +135,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', focusSearch))
       <div class="sort-field">
         <label for="catalogue-sort">Sort</label>
         <select id="catalogue-sort" name="sort" :value="query.sort" @change="onSort">
-          <option value="recent">Recent cycle</option>
-          <option value="name">Name</option>
-          <option value="reference">Reference</option>
+          <option value="recent" :selected="query.sort === 'recent'">Recent cycle</option>
+          <option value="name" :selected="query.sort === 'name'">Name</option>
+          <option value="reference" :selected="query.sort === 'reference'">Reference</option>
         </select>
       </div>
     </div>
