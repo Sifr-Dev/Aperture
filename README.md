@@ -147,4 +147,4 @@ Search is a literal, case-insensitive token match across name, reference, role, 
 
 ## License
 
-MIT — see [LICENSE](./LICENSE). Copyright 2026 Mohamed Salahy.
+MIT. See [LICENSE](./LICENSE). Copyright 2026 Mohamed Salahy.
