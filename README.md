@@ -149,7 +149,7 @@ Run on 2 December 2026 on the machine listed under Performance.
 | `bun run typecheck` | pass (`nuxt typecheck`, strict with `noUncheckedIndexedAccess`) |
 | `bun run test` | 33 passed in 2 files (`catalogue` 21, `contrast` 12) |
 | `bun run build` | pass; client 258.86 kB (93.94 kB gzip), server 130.91 kB |
-| `bun run test:e2e` | 72 passed in 9.5 s |
+| `bun run test:e2e` | 72 passed in 9.4 s |
 | `bun run perf` | PASS; LCP median 48 ms (44-52), CLS median 0 |
 | `PERF_CPU_THROTTLE=4 bun run perf` | PASS; LCP median 136 ms (128-148), CLS median 0 |
 
