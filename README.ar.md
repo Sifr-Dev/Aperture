@@ -150,7 +150,7 @@ Active Zig FLAC 2025
 | `bun run typecheck` | نجاح (`nuxt typecheck`، صارم مع `noUncheckedIndexedAccess`) |
 | `bun run test` | 33 نجاحًا في ملفين (`catalogue` 21، `contrast` 12) |
 | `bun run build` | نجاح؛ العميل 258.86 kB (93.94 kB gzip)، الخادم 130.91 kB |
-| `bun run test:e2e` | 72 نجاحًا في 9.5 ثانية |
+| `bun run test:e2e` | 72 نجاحًا في 9.4 ثانية |
 | `bun run perf` | نجاح؛ وسيط LCP 48 ms (44-52)، وسيط CLS 0 |
 | `PERF_CPU_THROTTLE=4 bun run perf` | نجاح؛ وسيط LCP 136 ms (128-148)، وسيط CLS 0 |
 
