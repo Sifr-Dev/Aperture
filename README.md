@@ -99,7 +99,8 @@ A filtered deep link is rendered on the server as well:
 curl -s 'http://127.0.0.1:3300/?q=flac'
 ```
 
-Text extract of that response with scripts and styles removed:
+Condensed text extract of that response, with scripts, styles and repeated
+live-region text removed:
 
 ```text
 Aperture · Sifr engineering catalogue
