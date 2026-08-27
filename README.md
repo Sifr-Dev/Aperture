@@ -132,9 +132,9 @@ summary, description, facts, note and plate number. `shared/utils/catalogue.ts`
 validates the document; `server/utils/dataset.ts` parses it once per server
 process; `/api/projects` and `/api/projects/[slug]` expose it to the pages.
 
-The index hero, result heading, facet counts and empty state read the entry
-count from the parsed dataset. No README, metadata file or component hard-codes
-the number of entries.
+The index hero, the result heading, the facet counts and the empty state are
+computed from the parsed dataset. No README, metadata file or component
+hard-codes the number of entries.
 
 Editing the catalogue requires a rebuild because the JSON is bundled into the
 server output. The full schema and render path are in
