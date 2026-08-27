@@ -33,9 +33,10 @@ the only HTTP read paths. Both are consumed during SSR through
 `useRequestFetch`, so the server render reads the dataset without a loopback
 HTTP round trip.
 
-Counts are derived at render time from `projects.length`. The index hero, the
-result heading, the facets and the empty state read that value. No prose or
-metadata file repeats the count.
+Counts are derived at render time from the parsed entry list. The index hero,
+the result heading and the empty state read `projects.length`; facet counts are
+computed from the same entries after the active filters are applied. No prose or
+metadata file repeats the total.
 
 Editing the catalogue requires a rebuild. The JSON is bundled into the server
 output.
