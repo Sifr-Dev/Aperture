@@ -23,10 +23,32 @@ function contrast(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
 }
 
+describe('design tokens', () => {
+  const expected: Record<string, string> = {
+    ink: '#020307',
+    'ink-raise': '#070b0d',
+    'ink-panel': '#101719',
+    'ink-inset': '#1d2625',
+    paper: '#e8ede9',
+    'paper-soft': '#c5d1d2',
+    'paper-dim': '#8b948a',
+    'paper-faint': '#576c6a',
+    accent: '#f93a7a',
+    'accent-ink': '#f93a7a',
+    'accent-deep': '#b0123f',
+    focus: '#f93a7a'
+  }
+
+  it.each(Object.entries(expected))('uses the v6 value for --%s', (name, value) => {
+    expect(token(name)).toBe(value)
+  })
+})
+
 describe('design token contrast', () => {
   const ink = token('ink')
   const inkRaise = token('ink-raise')
   const inkPanel = token('ink-panel')
+  const inkInset = token('ink-inset')
   const paper = token('paper')
   const paperSoft = token('paper-soft')
   const paperDim = token('paper-dim')
@@ -39,23 +61,31 @@ describe('design token contrast', () => {
     ['paper on ink', paper, ink],
     ['paper-soft on ink', paperSoft, ink],
     ['paper-dim on ink', paperDim, ink],
-    ['paper-faint on ink', paperFaint, ink],
+    ['accent on ink', accent, ink],
     ['accent-ink on ink', accentInk, ink],
     ['paper-soft on raised panel', paperSoft, inkRaise],
-    ['accent-ink on raised panel', accentInk, inkRaise],
+    ['paper-dim on raised panel', paperDim, inkRaise],
+    ['accent on raised panel', accent, inkRaise],
     ['paper on inset panel', paper, inkPanel],
     ['ink on paper (selected chip)', ink, paper],
-    ['ink on paper-soft (chip hover)', ink, paperSoft]
+    ['ink on paper-soft (chip hover)', ink, paperSoft],
+    ['ink-inset on paper (selected chip count)', inkInset, paper]
   ]
 
   it.each(textPairs)('%s meets WCAG AA for normal text', (_label, foreground, background) => {
     expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('keeps the raw accent for graphics while documenting it is not body text', () => {
-    const ratio = contrast(accent, ink)
-    expect(ratio).toBeGreaterThanOrEqual(3)
-    expect(ratio).toBeLessThan(4.5)
+  it('reserves mist for disabled states and non-text boundaries', () => {
+    expect(contrast(paperFaint, ink)).toBeGreaterThanOrEqual(3)
+    expect(contrast(paperFaint, inkRaise)).toBeGreaterThanOrEqual(3)
+    expect(contrast(paperFaint, inkPanel)).toBeGreaterThanOrEqual(3)
+  })
+
+  it('keeps the eye accent above the non-text minimum', () => {
+    expect(contrast(accent, ink)).toBeGreaterThanOrEqual(3)
+    expect(contrast(accent, inkPanel)).toBeGreaterThanOrEqual(3)
+    expect(contrast(accent, inkRaise)).toBeGreaterThanOrEqual(3)
   })
 
   it('keeps the focus indicator above the non-text minimum', () => {

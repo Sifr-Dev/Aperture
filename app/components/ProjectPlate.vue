@@ -29,7 +29,7 @@ const ticks = computed(() =>
   >
     <title>{{ name }} · catalogue plate {{ String(plate).padStart(2, '0') }}</title>
 
-    <g stroke="rgba(236,234,228,0.18)" stroke-width="1" fill="none">
+    <g stroke="rgba(232,237,233,0.18)" stroke-width="1" fill="none">
       <line x1="24" y1="24" x2="56" y2="24" />
       <line x1="24" y1="24" x2="24" y2="56" />
       <line x1="376" y1="24" x2="344" y2="24" />
@@ -40,12 +40,12 @@ const ticks = computed(() =>
       <line x1="376" y1="376" x2="376" y2="344" />
     </g>
 
-    <g stroke="rgba(236,234,228,0.09)" stroke-width="1">
+    <g stroke="rgba(232,237,233,0.09)" stroke-width="1">
       <line v-for="tick in ticks" :key="tick" :x1="tick" y1="316" :x2="tick" :y2="tick % 44 === 0 ? 326 : 321" />
       <line v-for="tick in ticks" :key="`v-${tick}`" x1="330" :y1="tick + 24" x2="336" :y2="tick + 24" />
     </g>
 
-    <g fill="none" stroke="rgba(236,234,228,0.4)" stroke-width="1">
+    <g fill="none" stroke="rgba(232,237,233,0.4)" stroke-width="1">
       <circle :cx="geometry.cx" :cy="geometry.cy" :r="geometry.outer" />
       <circle :cx="geometry.cx" :cy="geometry.cy" :r="geometry.inner" stroke-dasharray="2 5" />
     </g>
@@ -53,7 +53,7 @@ const ticks = computed(() =>
     <path
       :d="`M ${geometry.cx + geometry.outer} ${geometry.cy} A ${geometry.outer} ${geometry.outer} 0 0 1 ${geometry.cx} ${geometry.cy - geometry.outer}`"
       fill="none"
-      stroke="#c83e2b"
+      stroke="#f93a7a"
       stroke-width="2"
       :transform="`rotate(${geometry.arcStart % 360} ${geometry.cx} ${geometry.cy})`"
     />
@@ -63,15 +63,15 @@ const ticks = computed(() =>
       :y1="geometry.cy"
       :x2="geometry.cx + geometry.outer + 26"
       :y2="geometry.cy"
-      stroke="rgba(236,234,228,0.16)"
+      stroke="rgba(232,237,233,0.16)"
       stroke-width="1"
     />
 
     <text
       x="24"
       y="366"
-      fill="rgba(236,234,228,0.42)"
-      font-family="'IBM Plex Mono', monospace"
+      fill="rgba(232,237,233,0.42)"
+      font-family="'Fira Code', monospace"
       font-size="9"
       letter-spacing="1.4"
     >
