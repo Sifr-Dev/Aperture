@@ -11,7 +11,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#050506' },
+        { name: 'theme-color', content: '#020307' },
         { name: 'color-scheme', content: 'dark' },
         {
           name: 'description',
@@ -20,17 +20,22 @@ export default defineNuxtConfig({
         }
       ],
       link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'icon', href: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+        { rel: 'icon', href: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+        { rel: 'icon', href: '/favicon-48x48.png', type: 'image/png', sizes: '48x48' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
         {
           rel: 'preload',
-          href: '/fonts/instrument-serif-latin-400.woff2',
+          href: '/fonts/tektur-variable.woff2',
           as: 'font',
           type: 'font/woff2',
           crossorigin: 'anonymous'
         },
         {
           rel: 'preload',
-          href: '/fonts/ibm-plex-mono-latin-400.woff2',
+          href: '/fonts/fira-code-400.woff2',
           as: 'font',
           type: 'font/woff2',
           crossorigin: 'anonymous'
