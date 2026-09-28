@@ -67,7 +67,7 @@ bun run perf
 
 ## Rendered response
 
-The production server returned HTTP 200 and 52,717 bytes for `/` to `curl`.
+The production server returned HTTP 200 and 53,134 bytes for `/` to `curl`.
 No JavaScript ran. The response already contains the hero, the count and all
 catalogue rows. HTML excerpt with line breaks added for readability:
 
@@ -148,11 +148,11 @@ Run on 2 December 2026 on the machine listed under Performance.
 | --- | --- |
 | `bun run lint` | pass, 0 problems |
 | `bun run typecheck` | pass (`nuxt typecheck`, strict with `noUncheckedIndexedAccess`) |
-| `bun run test` | 33 passed in 2 files (`catalogue` 21, `contrast` 12) |
-| `bun run build` | pass; client 258.86 kB (93.94 kB gzip), server 130.91 kB |
-| `bun run test:e2e` | 72 passed in 9.4 s |
-| `bun run perf` | PASS; LCP median 48 ms (44-52), CLS median 0 |
-| `PERF_CPU_THROTTLE=4 bun run perf` | PASS; LCP median 136 ms (128-148), CLS median 0 |
+| `bun run test` | 48 passed in 2 files (`catalogue` 21, `contrast` 27) |
+| `bun run build` | pass; client 258.74 kB (93.99 kB gzip), server 131.50 kB |
+| `bun run test:e2e` | 72 passed in 10.4 s |
+| `bun run perf` | PASS; LCP median 68 ms (64-84), CLS median 0 |
+| `PERF_CPU_THROTTLE=4 bun run perf` | PASS; LCP median 200 ms (188-204), CLS median 0 |
 
 The E2E total is 34 scenarios in both desktop Chromium at 1280x900 and the
 Pixel 7 profile, plus 4 phone-only layout scenarios pinned to 390x844 and
@@ -191,8 +191,8 @@ numbers, not field data.
 
 | Run | LCP median (min-max) | CLS median (max) | FCP median | TTFB median |
 | --- | --- | --- | --- | --- |
-| No throttling | 48 ms (44-52) | 0 (0) | 48 ms | 8 ms |
-| CPU 4x | 136 ms (128-148) | 0 (0) | 136 ms | 8.9 ms |
+| No throttling | 68 ms (64-84) | 0 (0) | 68 ms | 8.5 ms |
+| CPU 4x | 200 ms (188-204) | 0 (0) | 200 ms | 9.7 ms |
 
 The LCP element in both runs is the page `h1`. The budget is enforced on the
 median of five samples: `LCP > 2500 ms` or `CLS > 0.1` fails the script and CI.
@@ -238,7 +238,7 @@ server/
 shared/
   types/project.ts             domain types and defaults
   utils/catalogue.ts           parse/build query, filter, sort, facets, validation
-  design-tokens.css            palette, type, spacing, motion, reduced motion
+  design-tokens.css            v6 palette, Tektur/Fira Code type, spacing, motion
 tests/
   unit/                        catalogue logic and WCAG contrast maths
   e2e/                         index, detail, a11y, keyboard, reduced motion, phone

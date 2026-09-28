@@ -51,6 +51,7 @@ site.
 
 ## Scope
 
+- The interface has no light theme. It uses the kit's dark surfaces.
 - No RSS or Atom feed, per-discipline landing pages, comparison view or export.
 - No web-vitals beacon, analytics or error reporting.
 - No Firefox or WebKit Playwright projects.
