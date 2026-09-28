@@ -41,6 +41,19 @@ metadata file repeats the total.
 Editing the catalogue requires a rebuild. The JSON is bundled into the server
 output.
 
+## Visual system
+
+The interface uses the Sifr v6 kit. `shared/design-tokens.css` maps the kit
+palette to semantic tokens: void, surface, raised and line for dark surfaces,
+pale and cloud for text, fog for muted text, mist for disabled states and
+non-text boundaries, and eye `#f93a7a` as the only accent. Corners are square.
+
+Tektur is the display face and Fira Code carries body, interface and code text.
+Both are self-hosted from `public/fonts/` with no external fetch. The header
+mark and the favicon set come from the kit. The only gradients are inside the
+mark artwork for the rim and eye bloom; the select chevron is a vector, not a
+gradient.
+
 ## Routing
 
 | Route | Rendering | Purpose |
