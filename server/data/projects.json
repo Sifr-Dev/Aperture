@@ -9,7 +9,7 @@
       "year": 2024,
       "status": "active",
       "disciplines": ["systems", "interface"],
-      "stack": ["Zig", "Vulkan", "Metal"],
+      "stack": ["Zig", "Vulkan", "Wayland"],
       "summary": "A native surface, input and render-graph framework for applications that need direct control of the GPU.",
       "description": [
         "Phantom owns the window, the surface and the frame graph. It exposes a small application model, including windows, input events and draw passes, and leaves layout and widget policy to the application above it.",
