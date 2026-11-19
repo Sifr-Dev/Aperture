@@ -315,7 +315,7 @@
       "reference": "NEG-015",
       "role": "SHA and zero-knowledge study",
       "year": 2025,
-      "status": "research",
+      "status": "active",
       "disciplines": ["research", "systems"],
       "stack": ["C++", "CMake"],
       "summary": "A from-scratch SHA implementation paired with zero-knowledge protocol exercises.",
@@ -327,6 +327,8 @@
         { "label": "Language", "value": "C++" },
         { "label": "Primitive", "value": "SHA family" },
         { "label": "Shape", "value": "Study and test vectors" }
+      ,
+        { "label": "Repository", "value": "Sifr-Dev/sha-zero" }
       ],
       "note": "Constant-time behaviour is not guaranteed by the implementation; do not use it to protect secrets.",
       "plate": 3
@@ -371,6 +373,8 @@
         { "label": "Language", "value": "Rust" },
         { "label": "Protocol", "value": "HTTP/1.1" },
         { "label": "Shape", "value": "Minimal server" }
+      ,
+        { "label": "Repository", "value": "Sifr-Dev/barehttp" }
       ],
       "note": "No HTTP/2, TLS termination or production hardening. It is a baseline, not a reverse proxy.",
       "plate": 5
@@ -381,7 +385,7 @@
       "reference": "NEG-018",
       "role": "DEFLATE implementation",
       "year": 2025,
-      "status": "research",
+      "status": "active",
       "disciplines": ["data", "systems"],
       "stack": ["Rust"],
       "summary": "A DEFLATE study that separates matching, coding and bitstream writing into testable stages.",
@@ -393,6 +397,8 @@
         { "label": "Language", "value": "Rust" },
         { "label": "Format", "value": "DEFLATE" },
         { "label": "Shape", "value": "Staged implementation" }
+      ,
+        { "label": "Repository", "value": "Sifr-Dev/huffstream" }
       ],
       "note": "Compression ratios and speed are input-dependent; no universal advantage over zlib-class encoders is claimed.",
       "plate": 6
@@ -415,6 +421,8 @@
         { "label": "Language", "value": "Rust" },
         { "label": "Output", "value": "Structured change records" },
         { "label": "Shape", "value": "Library and CLI" }
+      ,
+        { "label": "Repository", "value": "Sifr-Dev/hunkdiff" }
       ],
       "note": "Heuristic rename detection can disagree with intent; the structured record makes that disagreement visible.",
       "plate": 7
@@ -437,6 +445,8 @@
         { "label": "Language", "value": "Rust" },
         { "label": "Model", "value": "Typed document tree" },
         { "label": "Shape", "value": "Parser and renderer" }
+      ,
+        { "label": "Repository", "value": "Sifr-Dev/glyphmd" }
       ],
       "note": "Full CommonMark conformance is a tracked target, not an assumed property; extension syntax is project-specific.",
       "plate": 8
@@ -481,6 +491,8 @@
         { "label": "Language", "value": "Go" },
         { "label": "Source", "value": "/proc" },
         { "label": "Shape", "value": "Sampling daemon" }
+      ,
+        { "label": "Repository", "value": "Sifr-Dev/procstatd" }
       ],
       "note": "Linux-specific by construction. Container environments may expose partial or virtualised counters.",
       "plate": 10
@@ -491,7 +503,7 @@
       "reference": "NEG-023",
       "role": "Durability study",
       "year": 2026,
-      "status": "research",
+      "status": "active",
       "disciplines": ["infrastructure", "data"],
       "stack": ["Go"],
       "summary": "A durability experiment around append-only records, fsync boundaries and crash recovery.",
@@ -503,6 +515,8 @@
         { "label": "Language", "value": "Go" },
         { "label": "Model", "value": "Append-only records" },
         { "label": "Focus", "value": "Crash recovery" }
+      ,
+        { "label": "Repository", "value": "Sifr-Dev/Lithos" }
       ],
       "note": "Crash tests cover process termination, not power loss on every filesystem. Device cache behaviour is outside the model.",
       "plate": 11
@@ -525,6 +539,8 @@
         { "label": "Language", "value": "Go" },
         { "label": "State", "value": "Local, resumable" },
         { "label": "Shape", "value": "Operator CLI" }
+      ,
+        { "label": "Repository", "value": "Sifr-Dev/lockstep" }
       ],
       "note": "Concurrent operators require an external coordination layer; the local store is not a consensus system.",
       "plate": 12
