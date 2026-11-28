@@ -1,0 +1,84 @@
+/*
+ * Negative design tokens — palette, type and motion contract for the Nuxt
+ * application. Keep this file free of layout.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ink: #050506;
+  --ink-raise: #0b0b0d;
+  --ink-panel: #101012;
+  --ink-inset: #17171a;
+
+  /* Foreground (contrast on --ink, measured in tests/unit/contrast.spec.ts) */
+  --paper: #eceae4;
+  --paper-soft: #b9b5aa;
+  --paper-dim: #9c988f;
+  --paper-faint: #7f7c74;
+
+  /* Accent: #c83e2b is 4.05:1 on ink — graphics, rules and large display
+     type only. --accent-ink is 6.14:1 and is the text-safe variant. */
+  --accent: #c83e2b;
+  --accent-ink: #e2684f;
+  --accent-deep: #8f2a1d;
+
+  /* Lines */
+  --rule: rgba(236, 234, 228, 0.14);
+  --rule-strong: rgba(236, 234, 228, 0.28);
+  --rule-faint: rgba(236, 234, 228, 0.07);
+
+  --focus: #e2684f;
+  --selection: rgba(200, 62, 43, 0.32);
+
+  /* Type */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-display: clamp(3.25rem, 9vw, 7.5rem);
+  --text-title: clamp(2.75rem, 6.5vw, 5.5rem);
+
+  --leading-tight: 0.94;
+  --leading-snug: 1.25;
+  --leading-body: 1.62;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  --measure: 62ch;
+  --page-max: 76rem;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+
+  /* Motion — short, linear-ish, never decorative */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  --radius: 2px;
+  --z-skip: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0.01ms;
+    --motion-base: 0.01ms;
+  }
+}

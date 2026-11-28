@@ -1,0 +1,599 @@
+{
+  "updated": "2026-11-28",
+  "projects": [
+    {
+      "slug": "phantom",
+      "name": "Phantom",
+      "reference": "NEG-001",
+      "role": "Native graphics and application framework",
+      "year": 2024,
+      "status": "active",
+      "disciplines": ["systems", "interface"],
+      "stack": ["Zig", "Vulkan", "Metal"],
+      "summary": "A native surface, input and render-graph framework for applications that need direct control of the GPU.",
+      "description": [
+        "Phantom owns the window, the surface and the frame graph. It exposes a small application model — windows, input events, draw passes — and leaves layout and widget policy to the application above it.",
+        "The renderer is intentionally narrow: explicit passes, explicit resources, no hidden uploads. Applications that want a retained UI toolkit build one on top rather than inheriting one."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Zig" },
+        { "label": "Surface", "value": "Native windows and GPU surfaces" },
+        { "label": "Shape", "value": "Framework, not a widget toolkit" }
+      ],
+      "note": "Platform coverage is bounded by the backends present in the repository; it is not a universal windowing abstraction.",
+      "plate": 1
+    },
+    {
+      "slug": "janus",
+      "name": "Janus",
+      "reference": "NEG-002",
+      "role": "Native terminal",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["systems", "interface"],
+      "stack": ["Zig", "Phantom"],
+      "summary": "A GPU-native terminal with panes, tabs and themes, built on the Phantom surface layer.",
+      "description": [
+        "Janus renders terminal cells on the GPU and keeps the input path close to the platform event loop. Panes and tabs are first-class state rather than a wrapper around an external multiplexer.",
+        "Themes are declarative and the renderer is deliberately restrained: one cell grid, explicit cursor states and no decorative chrome competing with the text."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Zig" },
+        { "label": "Runtime", "value": "Native GPU terminal" },
+        { "label": "Composition", "value": "Panes, tabs, declarative themes" }
+      ],
+      "note": "Terminal compatibility is tracked against a fixture suite; unusual escape sequences may still render differently from established terminals.",
+      "plate": 2
+    },
+    {
+      "slug": "nebula",
+      "name": "Nebula",
+      "reference": "NEG-003",
+      "role": "Terminal multiplexer",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["systems", "infrastructure"],
+      "stack": ["Zig"],
+      "summary": "A multiplexer engine that spawns, splits and captures sessions over a Unix socket.",
+      "description": [
+        "Nebula separates the session engine from the client. A long-lived process owns sessions and exposes spawn, split and capture operations over a local socket.",
+        "The design favours scriptable control: captures are plain data and clients can attach or detach without owning terminal state themselves."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Zig" },
+        { "label": "Transport", "value": "Unix domain socket" },
+        { "label": "Shape", "value": "Engine plus clients" }
+      ],
+      "note": "The transport is local-only by design; remote attach is not part of the current engine.",
+      "plate": 3
+    },
+    {
+      "slug": "nocturne",
+      "name": "Nocturne",
+      "reference": "NEG-004",
+      "role": "Offline music player",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["interface", "systems"],
+      "stack": ["Zig", "FLAC"],
+      "summary": "An offline player with bit-exact FLAC decoding, LRC lyrics and crossfade, built for local libraries.",
+      "description": [
+        "Nocturne decodes FLAC itself and treats the local library as the source of truth. There is no account, no catalogue service and no network requirement for playback.",
+        "Lyrics are timed LRC documents; crossfade is applied in the player rather than delegated to a platform mixer so behaviour is consistent across outputs."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Zig" },
+        { "label": "Decode", "value": "Bit-exact FLAC" },
+        { "label": "Surface", "value": "Offline desktop player" }
+      ],
+      "note": "Library scanning and metadata expectations follow the formats exercised by the project fixtures; exotic tag layouts may be skipped.",
+      "plate": 4
+    },
+    {
+      "slug": "darkmatter",
+      "name": "Darkmatter",
+      "reference": "NEG-005",
+      "role": "ML kernel study",
+      "year": 2026,
+      "status": "research",
+      "disciplines": ["research", "data"],
+      "stack": ["Python", "CUDA"],
+      "summary": "A study of transformer and attention kernels with an emphasis on measurable, reproducible comparisons.",
+      "description": [
+        "Darkmatter exists to compare kernel implementations under controlled conditions. Each variant keeps its benchmark harness and evidence beside the code that produced it.",
+        "It is a research surface, not a training framework: there is no dataset pipeline, checkpoint manager or serving layer in scope."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Python, CUDA" },
+        { "label": "Shape", "value": "Kernel study with local evidence" },
+        { "label": "Output", "value": "Comparisons, not a framework" }
+      ],
+      "note": "Results are hardware-specific. Nothing here should be read as a general performance claim without rerunning the harness on the target GPU.",
+      "plate": 5
+    },
+    {
+      "slug": "aether",
+      "name": "Aether",
+      "reference": "NEG-006",
+      "role": "Peer-to-peer system and post-quantum cryptography",
+      "year": 2026,
+      "status": "research",
+      "disciplines": ["infrastructure", "systems", "research"],
+      "stack": ["Rust"],
+      "summary": "A peer-to-peer systems experiment with post-quantum key exchange and an explicit trust model.",
+      "description": [
+        "Aether studies how far a small peer-to-peer node can go with post-quantum primitives while keeping the protocol legible. Identity, handshake and record framing are separate crates.",
+        "The project is a systems study. It does not claim production cryptographic assurance and does not hide primitive choices behind an opaque transport."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Rust" },
+        { "label": "Primitives", "value": "Post-quantum key exchange" },
+        { "label": "Shape", "value": "Protocol research" }
+      ],
+      "note": "Not audited. The protocol and its primitives are research artefacts and must not protect real secrets.",
+      "plate": 6
+    },
+    {
+      "slug": "geode",
+      "name": "Geode",
+      "reference": "NEG-007",
+      "role": "Layered storage",
+      "year": 2025,
+      "status": "research",
+      "disciplines": ["data", "infrastructure"],
+      "stack": ["Java"],
+      "summary": "A layered storage experiment that makes levels, compaction and read paths visible for study.",
+      "description": [
+        "Geode arranges storage into explicit layers so that writes, compaction and reads can be inspected independently. The point is visibility, not a drop-in database replacement.",
+        "The JVM implementation favours clear state machines over micro-optimisation, which makes behaviour easier to test and reason about."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Java" },
+        { "label": "Shape", "value": "Layered storage study" },
+        { "label": "Focus", "value": "Compaction and read paths" }
+      ],
+      "note": "This is not a production storage engine; durability and recovery guarantees are bounded by the exercised test surface.",
+      "plate": 7
+    },
+    {
+      "slug": "crucible",
+      "name": "Crucible",
+      "reference": "NEG-008",
+      "role": "Deterministic build execution",
+      "year": 2026,
+      "status": "active",
+      "disciplines": ["infrastructure"],
+      "stack": ["Java", "Maven"],
+      "summary": "A polyglot task runner that executes declared build graphs and caches verified local outputs.",
+      "description": [
+        "Crucible plans a strict JSON task graph, fingerprints declared inputs and runs adapters for real toolchains rather than emulating them. Missing dependencies and cycles fail before execution starts.",
+        "Results are reported in plan order and the ready set is chosen deterministically, so a given graph and job count produce stable logs."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Java" },
+        { "label": "Input", "value": "Versioned JSON manifests" },
+        { "label": "Cache", "value": "Success-only local outputs" }
+      ],
+      "note": "There is no remote cache, distributed worker or security sandbox. A target is only reproducible to the extent its declared inputs are complete.",
+      "plate": 8
+    },
+    {
+      "slug": "aion",
+      "name": "Aion",
+      "reference": "NEG-009",
+      "role": "Durable execution",
+      "year": 2026,
+      "status": "active",
+      "disciplines": ["infrastructure", "data"],
+      "stack": ["TypeScript", "Node.js"],
+      "summary": "A durable-execution framework built around replayable journals and explicit leases.",
+      "description": [
+        "Aion records workflow decisions in a journal so that a worker restart resumes from fact rather than guesswork. Leases make ownership and expiry visible to operators.",
+        "The framework keeps the execution model small: steps, waits, signals and a journal. Integrations sit at the edges instead of inside the scheduler."
+      ],
+      "facts": [
+        { "label": "Language", "value": "TypeScript" },
+        { "label": "Model", "value": "Journaled replay" },
+        { "label": "Ownership", "value": "Explicit leases" }
+      ],
+      "note": "The journal is only as durable as the configured store; single-process demos do not exercise multi-worker failure modes.",
+      "plate": 9
+    },
+    {
+      "slug": "tachyon",
+      "name": "Tachyon",
+      "reference": "NEG-010",
+      "role": "System readout",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["systems", "interface"],
+      "stack": ["Rust"],
+      "summary": "A compact system readout for CPU, memory, thermal and process state with a scriptable output path.",
+      "description": [
+        "Tachyon collects host telemetry and presents it in a form that is useful both interactively and in scripts. Sampling is explicit and the readout states what the kernel actually exposes.",
+        "The tool avoids inventing derived health scores; it reports observed counters and lets the operator interpret them."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Rust" },
+        { "label": "Source", "value": "Host telemetry" },
+        { "label": "Shape", "value": "Interactive and scriptable" }
+      ],
+      "note": "Available metrics depend on kernel interfaces and permissions; missing counters are reported as missing rather than estimated.",
+      "plate": 10
+    },
+    {
+      "slug": "railtracks",
+      "name": "Railtracks",
+      "reference": "NEG-011",
+      "role": "Retention and evidence",
+      "year": 2026,
+      "status": "active",
+      "disciplines": ["data", "infrastructure"],
+      "stack": ["Ruby", "Rails", "PostgreSQL"],
+      "summary": "A Rails product for retention policy and evidence collection across records that must age out.",
+      "description": [
+        "Railtracks models retention as an explicit policy with an audit trail. Evidence is stored beside the decision, not reconstructed after the fact.",
+        "The application is a conventional Rails service: relational storage, background work and an operator-facing review surface."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Ruby" },
+        { "label": "Stack", "value": "Rails and PostgreSQL" },
+        { "label": "Focus", "value": "Policy plus evidence" }
+      ],
+      "note": "Retention correctness depends on the configured policy and job schedule; the application does not infer legal obligations.",
+      "plate": 11
+    },
+    {
+      "slug": "vestige",
+      "name": "Vestige",
+      "reference": "NEG-012",
+      "role": ".NET GC retention diagnostics",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["research", "systems"],
+      "stack": ["C#", ".NET"],
+      "summary": "Diagnostics for why objects survive garbage collection, with retention paths made inspectable.",
+      "description": [
+        "Vestige focuses on the gap between 'memory is high' and 'this object is retained by that reference'. It surfaces retention paths and roots instead of a single heap total.",
+        "The tooling is built for local investigation and repeatable captures, not continuous production profiling."
+      ],
+      "facts": [
+        { "label": "Language", "value": "C#" },
+        { "label": "Runtime", "value": ".NET GC" },
+        { "label": "Focus", "value": "Retention paths" }
+      ],
+      "note": "Some roots are only visible with specific runtime diagnostics enabled; captures can be incomplete without them.",
+      "plate": 12
+    },
+    {
+      "slug": "resonance",
+      "name": "Resonance",
+      "reference": "NEG-013",
+      "role": "Audio and telemetry pulse",
+      "year": 2026,
+      "status": "research",
+      "disciplines": ["interface", "data"],
+      "stack": ["Kotlin", "JVM"],
+      "summary": "An audio-reactive telemetry surface that maps signal state to a restrained visual pulse.",
+      "description": [
+        "Resonance studies the boundary between audio analysis and telemetry display. Signal features are computed first; presentation is a separate, replaceable layer.",
+        "The visual language is intentionally quiet: a pulse and a trace, not a dashboard full of gauges."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Kotlin" },
+        { "label": "Input", "value": "Audio and telemetry streams" },
+        { "label": "Shape", "value": "Analysis plus display" }
+      ],
+      "note": "Latency measurements depend on the host audio path and are not comparable across machines without the same capture setup.",
+      "plate": 1
+    },
+    {
+      "slug": "lattice",
+      "name": "Lattice",
+      "reference": "NEG-014",
+      "role": "Allocator study",
+      "year": 2024,
+      "status": "research",
+      "disciplines": ["systems", "research"],
+      "stack": ["C"],
+      "summary": "A free-list allocator study comparing fragmentation behaviour under explicit workloads.",
+      "description": [
+        "Lattice implements a small family of free-list strategies and drives them with named allocation traces. The interesting output is the fragmentation trace, not a headline throughput number.",
+        "Every strategy keeps the same observable interface so traces can be compared without changing the harness."
+      ],
+      "facts": [
+        { "label": "Language", "value": "C" },
+        { "label": "Shape", "value": "Allocator strategies" },
+        { "label": "Output", "value": "Fragmentation traces" }
+      ],
+      "note": "Results are workload-specific; the harness is a study aid, not a general-purpose allocator recommendation.",
+      "plate": 2
+    },
+    {
+      "slug": "abyss",
+      "name": "Abyss",
+      "reference": "NEG-015",
+      "role": "SHA and zero-knowledge study",
+      "year": 2025,
+      "status": "research",
+      "disciplines": ["research", "systems"],
+      "stack": ["C++", "CMake"],
+      "summary": "A from-scratch SHA implementation paired with zero-knowledge protocol exercises.",
+      "description": [
+        "Abyss keeps hash construction and protocol arithmetic separate so that each can be tested against published vectors. The value is in the explicit, inspectable implementation.",
+        "Protocol exercises are small and purpose-built; they are not a general proving system."
+      ],
+      "facts": [
+        { "label": "Language", "value": "C++" },
+        { "label": "Primitive", "value": "SHA family" },
+        { "label": "Shape", "value": "Study and test vectors" }
+      ],
+      "note": "Constant-time behaviour is not guaranteed by the implementation; do not use it to protect secrets.",
+      "plate": 3
+    },
+    {
+      "slug": "specter",
+      "name": "Specter",
+      "reference": "NEG-016",
+      "role": "Wire probe",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["infrastructure", "systems"],
+      "stack": ["C++", "POSIX"],
+      "summary": "A packet capture and decode probe that reports what crossed the wire, without interpretation.",
+      "description": [
+        "Specter pairs a small capture loop with protocol decoders. Output is structured records, so downstream tools decide what a packet means.",
+        "The probe is designed to run with the minimum privileges the platform allows and to state clearly when capture is partial."
+      ],
+      "facts": [
+        { "label": "Language", "value": "C++" },
+        { "label": "Shape", "value": "Capture and decode" },
+        { "label": "Output", "value": "Structured records" }
+      ],
+      "note": "Privilege requirements vary by platform; captures can drop packets under load and the report says so.",
+      "plate": 4
+    },
+    {
+      "slug": "quasar",
+      "name": "Quasar",
+      "reference": "NEG-017",
+      "role": "Minimal HTTP server",
+      "year": 2024,
+      "status": "active",
+      "disciplines": ["infrastructure"],
+      "stack": ["Rust"],
+      "summary": "A minimal HTTP/1.1 server that keeps the request path small and the failure modes explicit.",
+      "description": [
+        "Quasar implements the request line, headers, framing and connection lifecycle directly. It is a teaching and baseline implementation, not a feature-complete edge server.",
+        "Timeouts and limits are configuration, and the server refuses to guess when a message is ambiguous."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Rust" },
+        { "label": "Protocol", "value": "HTTP/1.1" },
+        { "label": "Shape", "value": "Minimal server" }
+      ],
+      "note": "No HTTP/2, TLS termination or production hardening. It is a baseline, not a reverse proxy.",
+      "plate": 5
+    },
+    {
+      "slug": "entropy",
+      "name": "Entropy",
+      "reference": "NEG-018",
+      "role": "DEFLATE implementation",
+      "year": 2025,
+      "status": "research",
+      "disciplines": ["data", "systems"],
+      "stack": ["Rust"],
+      "summary": "A DEFLATE study that separates matching, coding and bitstream writing into testable stages.",
+      "description": [
+        "Entropy builds a compressor from the format upwards. Huffman construction, LZ77 matching and bit packing each have their own tests and fixtures.",
+        "The goal is an honest implementation with clear tradeoffs, not to beat tuned production encoders on every input."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Rust" },
+        { "label": "Format", "value": "DEFLATE" },
+        { "label": "Shape", "value": "Staged implementation" }
+      ],
+      "note": "Compression ratios and speed are input-dependent; no universal advantage over zlib-class encoders is claimed.",
+      "plate": 6
+    },
+    {
+      "slug": "diffract",
+      "name": "Diffract",
+      "reference": "NEG-019",
+      "role": "Structured diff",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["data", "interface"],
+      "stack": ["Rust"],
+      "summary": "A structured diff engine that reports moves, edits and renames as data rather than coloured text.",
+      "description": [
+        "Diffract computes changes over parsed structures and exposes them as records. Presentation is a consumer concern, which keeps the engine usable in review tools and editors.",
+        "The output distinguishes a move from an edit and records the algorithm's confidence where a rename is inferred."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Rust" },
+        { "label": "Output", "value": "Structured change records" },
+        { "label": "Shape", "value": "Library and CLI" }
+      ],
+      "note": "Heuristic rename detection can disagree with intent; the structured record makes that disagreement visible.",
+      "plate": 7
+    },
+    {
+      "slug": "sigil",
+      "name": "Sigil",
+      "reference": "NEG-020",
+      "role": "Markdown toolchain",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["interface", "data"],
+      "stack": ["Rust"],
+      "summary": "A Markdown parser and renderer built around a typed document tree and predictable output.",
+      "description": [
+        "Sigil parses Markdown into an explicit tree, then renders from that tree. Extensions are declared rather than silently enabled.",
+        "Rendering is deterministic: the same document and options produce the same bytes, which makes output diffable."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Rust" },
+        { "label": "Model", "value": "Typed document tree" },
+        { "label": "Shape", "value": "Parser and renderer" }
+      ],
+      "note": "Full CommonMark conformance is a tracked target, not an assumed property; extension syntax is project-specific.",
+      "plate": 8
+    },
+    {
+      "slug": "prism",
+      "name": "Prism",
+      "reference": "NEG-021",
+      "role": "Row query engine",
+      "year": 2026,
+      "status": "active",
+      "disciplines": ["data"],
+      "stack": ["Rust"],
+      "summary": "A row-oriented query engine with a typed planner, bounded memory and inspectable execution.",
+      "description": [
+        "Prism parses a restricted query language, plans over typed columns and executes row batches. The plan can be printed before execution, which is the main debugging surface.",
+        "Operators are explicit and memory limits are configuration rather than an afterthought."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Rust" },
+        { "label": "Model", "value": "Typed rows and plans" },
+        { "label": "Shape", "value": "Query engine" }
+      ],
+      "note": "The SQL surface is a subset. Query optimisation is rule-based and does not attempt cost-based join ordering.",
+      "plate": 9
+    },
+    {
+      "slug": "sentinel",
+      "name": "Sentinel",
+      "reference": "NEG-022",
+      "role": "/proc telemetry daemon",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["infrastructure", "systems"],
+      "stack": ["Go"],
+      "summary": "A small daemon that samples /proc and exposes host telemetry with explicit staleness markers.",
+      "description": [
+        "Sentinel reads kernel counters, timestamps each sample and marks gaps. Consumers can tell the difference between a zero and a missing observation.",
+        "The daemon is small on purpose: a fixed sample loop, a stable schema and no agent-side interpretation."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Go" },
+        { "label": "Source", "value": "/proc" },
+        { "label": "Shape", "value": "Sampling daemon" }
+      ],
+      "note": "Linux-specific by construction. Container environments may expose partial or virtualised counters.",
+      "plate": 10
+    },
+    {
+      "slug": "monolith",
+      "name": "Monolith",
+      "reference": "NEG-023",
+      "role": "Durability study",
+      "year": 2026,
+      "status": "research",
+      "disciplines": ["infrastructure", "data"],
+      "stack": ["Go"],
+      "summary": "A durability experiment around append-only records, fsync boundaries and crash recovery.",
+      "description": [
+        "Monolith isolates the write path: append, flush, sync and recover. Each boundary is tested by killing the process at a defined point rather than trusting the happy path.",
+        "The project documents which failure windows are covered and which are not."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Go" },
+        { "label": "Model", "value": "Append-only records" },
+        { "label": "Focus", "value": "Crash recovery" }
+      ],
+      "note": "Crash tests cover process termination, not power loss on every filesystem. Device cache behaviour is outside the model.",
+      "plate": 11
+    },
+    {
+      "slug": "cadence",
+      "name": "Cadence",
+      "reference": "NEG-024",
+      "role": "Task and coordination CLI",
+      "year": 2025,
+      "status": "active",
+      "disciplines": ["infrastructure"],
+      "stack": ["Go"],
+      "summary": "A coordination CLI for ordered tasks, explicit ownership and resumable local state.",
+      "description": [
+        "Cadence keeps task state in a small local store and makes ownership transitions explicit. A task is either pending, owned or finished, and the log says who changed it.",
+        "The CLI is designed for a single operator and scripted use; it does not pretend to be a distributed scheduler."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Go" },
+        { "label": "State", "value": "Local, resumable" },
+        { "label": "Shape", "value": "Operator CLI" }
+      ],
+      "note": "Concurrent operators require an external coordination layer; the local store is not a consensus system.",
+      "plate": 12
+    },
+    {
+      "slug": "aegis",
+      "name": "Aegis",
+      "reference": "NEG-025",
+      "role": "Authentication API",
+      "year": 2026,
+      "status": "active",
+      "disciplines": ["infrastructure", "data"],
+      "stack": ["Go", "PostgreSQL"],
+      "summary": "An authentication service with explicit session lifetimes, typed queries and revocable credentials.",
+      "description": [
+        "Aegis implements registration, login, refresh and revocation as a narrow HTTP API. Persistence is through typed SQL rather than an ORM layer.",
+        "Sessions carry explicit expiry and revocation state so that logout and incident response are the same operation."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Go" },
+        { "label": "Store", "value": "PostgreSQL" },
+        { "label": "Shape", "value": "HTTP service" }
+      ],
+      "note": "The service is not a complete identity provider: no federation, no social login, no policy engine.",
+      "plate": 1
+    },
+    {
+      "slug": "verdant",
+      "name": "Verdant",
+      "reference": "NEG-026",
+      "role": "Plant-disease classification",
+      "year": 2026,
+      "status": "research",
+      "disciplines": ["research", "data"],
+      "stack": ["Rust", "Python"],
+      "summary": "A plant-disease classifier with a documented dataset boundary and an honest accuracy report.",
+      "description": [
+        "Verdant trains and evaluates an image classifier on a fixed, documented dataset. Accuracy is reported per class and per split rather than as a single headline figure.",
+        "Inference runs locally; the project treats distribution shift and field conditions as first-class limitations."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Rust, Python" },
+        { "label": "Task", "value": "Image classification" },
+        { "label": "Output", "value": "Per-class evaluation" }
+      ],
+      "note": "Accuracy on the evaluation split does not transfer automatically to field photography or unseen species.",
+      "plate": 2
+    },
+    {
+      "slug": "augur",
+      "name": "Augur",
+      "reference": "NEG-027",
+      "role": "Log and churn analytics",
+      "year": 2026,
+      "status": "research",
+      "disciplines": ["data", "research"],
+      "stack": ["Python", "pandas"],
+      "summary": "An analytics study that turns event logs into churn signals with explicit assumptions.",
+      "description": [
+        "Augur defines a churn window, computes cohort retention and publishes the assumptions next to the charts. The model is simple by design so its failure modes are visible.",
+        "Notebooks are treated as evidence: each reported number can be traced back to a query and a dataset snapshot."
+      ],
+      "facts": [
+        { "label": "Language", "value": "Python" },
+        { "label": "Input", "value": "Event logs" },
+        { "label": "Focus", "value": "Cohorts and retention" }
+      ],
+      "note": "Conclusions depend on the churn definition and event completeness; this is not a causal model.",
+      "plate": 3
+    }
+  ]
+}

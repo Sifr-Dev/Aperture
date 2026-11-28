@@ -1,0 +1,47 @@
+{
+  "name": "aperture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aperture — an SSR editorial index of the Negative engineering catalogue.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate:assets": "node scripts/generate-assets.mjs",
+    "preview": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "perf": "node scripts/perf-budget.mjs",
+    "perf:json": "node scripts/perf-budget.mjs --json",
+    "perf:throttled": "PERF_CPU_THROTTLE=4 node scripts/perf-budget.mjs",
+    "verify": "bun run lint && bun run typecheck && bun run test && bun run build && bun run perf && bun run test:e2e"
+  },
+  "dependencies": {
+    "nuxt": "^4.7.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-vue": "^10.6.2",
+    "globals": "^16.5.0",
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "vitest": "^3.2.7",
+    "vue-eslint-parser": "^10.2.0",
+    "vue-tsc": "^3.1.8"
+  }
+}
