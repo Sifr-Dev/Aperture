@@ -75,7 +75,7 @@ Real measurements from `scripts/perf-budget.mjs`, not estimates and not field da
 
 | Run | LCP median (min–max) | CLS median (max) | FCP median | TTFB median |
 | --- | --- | --- | --- | --- |
-| No throttling | **48 ms** (44–60) | **0** (0) | 48 ms | 7.8 ms |
+| No throttling | **48 ms** (48–60) | **0** (0) | 48 ms | 8.1 ms |
 | CPU 4× | **144 ms** (128–168) | **0** (0) | 144 ms | 7.9 ms |
 
 The LCP element in both runs is the page `h1`. The budget is enforced on the median of five samples: `LCP > 2500 ms` or `CLS > 0.1` fails the script and CI.
