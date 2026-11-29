@@ -59,7 +59,7 @@ Observed on 2026-11-29 on the machine described under [Performance](#performance
 | `bun run test` | **33 passed** in 2 files (`catalogue.spec.ts` 21, `contrast.spec.ts` 12) |
 | `bun run build` | pass; client 259.08 kB (94.08 kB gzip), server 131.54 kB |
 | `bun run test:e2e` | **68 passed** — 32 scenarios in both desktop Chromium 1280×900 and Pixel 7 emulation, plus 4 mobile-only layout scenarios (390×844, 844×390) |
-| `bun run perf` | **PASS** — LCP median **48 ms** (44–64), CLS median **0** |
+| `bun run perf` | **PASS** — LCP median **48 ms** (44–68), CLS median **0** |
 | `PERF_CPU_THROTTLE=4 bun run perf` | **PASS** — LCP median **132 ms** (132–136), CLS median **0** |
 
 The E2E suite covers six spec files: `home`, `detail`, `accessibility`, `keyboard`, `reduced-motion` and `mobile`. Axe is run with `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa`.
@@ -75,7 +75,7 @@ Real measurements from `scripts/perf-budget.mjs`, not estimates and not field da
 
 | Run | LCP median (min–max) | CLS median (max) | FCP median | TTFB median |
 | --- | --- | --- | --- | --- |
-| No throttling | **48 ms** (44–64) | **0** (0) | 48 ms | 8.9 ms |
+| No throttling | **48 ms** (44–68) | **0** (0) | 48 ms | 8.7 ms |
 | CPU 4× | **132 ms** (132–136) | **0** (0) | 132 ms | 7.9 ms |
 
 The LCP element in both runs is the page `h1`. The budget is enforced on the median of five samples: `LCP > 2500 ms` or `CLS > 0.1` fails the script and CI.
