@@ -99,7 +99,7 @@ useHead(() => ({
       <aside class="aside" aria-labelledby="facts-heading">
         <h2 id="facts-heading" class="sr-only">Fact sheet</h2>
 
-        <figure>
+        <figure class="plate">
           <ProjectPlate
             :plate="detail.project.plate"
             :name="detail.project.name"
