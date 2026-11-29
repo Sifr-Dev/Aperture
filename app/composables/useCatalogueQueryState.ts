@@ -40,7 +40,9 @@ export function useCatalogueQueryState() {
 
   function commit(patch: Partial<CatalogueQuery>, history: 'push' | 'replace' = 'push') {
     cancelPending()
-    const next: CatalogueQuery = { ...query.value, ...patch }
+    // The URL lags the input by the debounce window. A facet or sort change
+    // must not discard how much the user has already typed.
+    const next: CatalogueQuery = { ...query.value, q: searchInput.value, ...patch }
     const target = buildCatalogueQuery(next)
     const current = buildCatalogueQuery(query.value)
 
