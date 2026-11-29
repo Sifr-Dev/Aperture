@@ -1,5 +1,9 @@
 # Aperture
 
+<img src="assets/negative-mark.svg" alt="Negative" width="64" height="64">
+
+**English** | [العربية](README.ar.md)
+
 A server-rendered, keyboard-first index of the Negative engineering catalogue — 27 curated entries, URL-addressable search and facets, deep-linked detail pages.
 
 [![CI](https://github.com/Sifr-Dev/Aperture/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sifr-Dev/Aperture/actions/workflows/ci.yml)
