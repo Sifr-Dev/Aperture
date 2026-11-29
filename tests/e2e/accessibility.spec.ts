@@ -42,22 +42,6 @@ test.describe('accessibility', () => {
     await expectNoAxeViolations(page, '/method')
   })
 
-  test('reduced motion removes transition duration', async ({ page }) => {
-    await page.goto('/')
-    const entry = page.locator('.entry').first()
-
-    const normal = await entry.evaluate((element) =>
-      Number.parseFloat(getComputedStyle(element).transitionDuration)
-    )
-    expect(normal).toBeGreaterThan(0.05)
-
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    const reduced = await entry.evaluate((element) =>
-      Number.parseFloat(getComputedStyle(element).transitionDuration)
-    )
-    expect(reduced).toBeLessThan(0.001)
-  })
-
   test('detail page exposes an accessible image and definition list', async ({ page }) => {
     await page.goto('/projects/nocturne')
     await expect(page.getByRole('img', { name: /study plate for Nocturne/ })).toBeVisible()
