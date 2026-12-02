@@ -14,7 +14,7 @@ test.describe('project detail', () => {
     await expect(page.locator('.detail__meta')).toContainText('Systems')
     await expect(page.getByRole('img', { name: /study plate for Phantom/ })).toBeVisible()
     await expect(page.locator('.facts')).toContainText('Zig')
-    await expect(page).toHaveTitle(/Phantom — Aperture/)
+    await expect(page).toHaveTitle(/Phantom · Aperture/)
   })
 
   test('server-renders a deep link with structured content', async ({ page, request }) => {

@@ -2,7 +2,7 @@
   "name": "aperture",
   "version": "1.0.0",
   "private": true,
-  "description": "Aperture — an SSR editorial index of the Sifr engineering catalogue.",
+  "description": "Aperture: an SSR editorial index of the Sifr engineering catalogue.",
   "type": "module",
   "engines": {
     "node": ">=22"

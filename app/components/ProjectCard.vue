@@ -42,7 +42,7 @@ const nameId = computed(() => `entry-name-${props.entry.slug}`)
       class="entry__link"
       :to="to"
       :data-entry="entry.slug"
-      :aria-label="`${entry.name} — ${entry.role}`"
+      :aria-label="`${entry.name} · ${entry.role}`"
     >
       <span class="sr-only">Open the {{ entry.name }} catalogue entry</span>
     </NuxtLink>
