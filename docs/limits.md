@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 Aperture is a standalone demonstration of a server-rendered, URL-addressable
 index. It is not the Sifr portfolio and it is not published as a package or a
 site.

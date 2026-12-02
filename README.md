@@ -248,7 +248,13 @@ scripts/
 docs/
   architecture.md              routing, URL state, render path, accessibility
   limits.md                    data, verification and scope boundaries
+  ar/
+    architecture.md            Arabic edition of architecture.md
+    limits.md                  Arabic edition of limits.md
 ```
+
+Arabic editions of both documents live in [docs/ar/](docs/ar/):
+[architecture](docs/ar/architecture.md) and [limits](docs/ar/limits.md).
 
 ## License
 

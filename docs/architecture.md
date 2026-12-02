@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 Aperture is a Nuxt 4 application with server-side rendering enabled. The
 browser receives fully formed HTML for every route. JavaScript then hydrates the
 same document and takes over client-side navigation.
