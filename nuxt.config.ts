@@ -7,7 +7,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'Aperture — Negative engineering catalogue',
+      title: 'Aperture — Sifr engineering catalogue',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -16,7 +16,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Aperture is a server-rendered, keyboard-first index of the Negative engineering catalogue: systems, interfaces, infrastructure and research.'
+            'Aperture is a server-rendered, keyboard-first index of the Sifr engineering catalogue: systems, interfaces, infrastructure and research.'
         }
       ],
       link: [

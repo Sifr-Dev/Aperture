@@ -9,7 +9,7 @@ const isMethod = computed(() => route.path === '/method')
     <div class="page-shell site-header__inner">
       <NuxtLink to="/" class="wordmark">
         <span class="wordmark__name">Aperture</span>
-        <span class="wordmark__meta" aria-hidden="true">Negative / Index</span>
+        <span class="wordmark__meta" aria-hidden="true">Sifr / Index</span>
       </NuxtLink>
 
       <nav class="site-nav" aria-label="Primary">

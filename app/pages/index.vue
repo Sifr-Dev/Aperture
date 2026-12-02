@@ -46,10 +46,10 @@ const updatedLabel = computed(() =>
 )
 
 useSeoMeta({
-  title: 'Aperture — Negative engineering catalogue',
+  title: 'Aperture — Sifr engineering catalogue',
   description:
-    'A server-rendered index of 27 engineering projects from the Negative workshop, searchable and filterable by URL.',
-  ogTitle: 'Aperture — Negative engineering catalogue',
+    'A server-rendered index of 27 engineering projects from the Sifr workshop, searchable and filterable by URL.',
+  ogTitle: 'Aperture — Sifr engineering catalogue',
   ogDescription:
     'Systems, interfaces, infrastructure and research. Server-rendered, keyboard-first, URL-addressable.',
   ogType: 'website'
@@ -60,7 +60,7 @@ useSeoMeta({
   <div class="page-shell">
     <section class="hero" aria-labelledby="catalogue-title">
       <div>
-        <p class="eyebrow eyebrow--accent">Negative workshop — engineering catalogue</p>
+        <p class="eyebrow eyebrow--accent">Sifr workshop — engineering catalogue</p>
         <h1 id="catalogue-title" class="hero__display">Aperture</h1>
       </div>
 
