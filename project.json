@@ -3,7 +3,7 @@
   "displayName": "Aperture",
   "repo": "Aperture",
   "description": "Server-rendered, keyboard-first index of the Sifr engineering catalogue",
-  "summary": "Nuxt 4 application that renders 27 curated project entries from a validated local JSON dataset, with URL-addressable search and facets, deep-linked detail pages and enforced accessibility and performance budgets.",
+  "summary": "Nuxt 4 application that renders a curated project catalogue from a validated local JSON dataset, with URL-addressable search and facets, deep-linked detail pages and enforced accessibility and performance budgets.",
   "stack": [
     "bun",
     "nuxt",

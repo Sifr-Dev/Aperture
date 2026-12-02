@@ -46,10 +46,9 @@ const updatedLabel = computed(() =>
 )
 
 useSeoMeta({
-  title: 'Aperture — Sifr engineering catalogue',
-  description:
-    'A server-rendered index of 27 engineering projects from the Sifr workshop, searchable and filterable by URL.',
-  ogTitle: 'Aperture — Sifr engineering catalogue',
+  title: 'Aperture · Sifr engineering catalogue',
+  description: `A server-rendered index of ${catalogue.value.total} engineering projects from the Sifr workshop, searchable and filterable by URL.`,
+  ogTitle: 'Aperture · Sifr engineering catalogue',
   ogDescription:
     'Systems, interfaces, infrastructure and research. Server-rendered, keyboard-first, URL-addressable.',
   ogType: 'website'
@@ -60,7 +59,7 @@ useSeoMeta({
   <div class="page-shell">
     <section class="hero" aria-labelledby="catalogue-title">
       <div>
-        <p class="eyebrow eyebrow--accent">Sifr workshop — engineering catalogue</p>
+        <p class="eyebrow eyebrow--accent">Sifr workshop · engineering catalogue</p>
         <h1 id="catalogue-title" class="hero__display">Aperture</h1>
       </div>
 
@@ -136,7 +135,7 @@ useSeoMeta({
         <h2>Nothing in the aperture.</h2>
         <p>
           No entry matches the current search and filters. Clear the query or widen the
-          disciplines — the index only holds {{ catalogue.total }} projects.
+          disciplines. The index only holds {{ catalogue.total }} projects.
         </p>
         <button type="button" class="button" @click="reset">Clear search and filters</button>
       </div>
