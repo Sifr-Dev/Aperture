@@ -1,42 +1,42 @@
 /*
- * Sifr design tokens: palette, type and motion contract for the Nuxt
+ * Sifr design tokens: v6 palette, type and motion contract for the Nuxt
  * application. Keep this file free of layout.
  */
 
 :root {
   color-scheme: dark;
 
-  /* Surfaces */
-  --ink: #050506;
-  --ink-raise: #0b0b0d;
-  --ink-panel: #101012;
-  --ink-inset: #17171a;
+  /* Surfaces: void, surface, raised and line from the v6 kit. */
+  --ink: #020307;
+  --ink-raise: #070b0d;
+  --ink-panel: #101719;
+  --ink-inset: #1d2625;
 
-  /* Foreground (contrast on --ink, measured in tests/unit/contrast.spec.ts) */
-  --paper: #eceae4;
-  --paper-soft: #b9b5aa;
-  --paper-dim: #9c988f;
-  --paper-faint: #7f7c74;
+  /* Foreground: pale and cloud carry text; fog is the muted text step.
+     Mist is reserved for disabled states and non-text boundaries. */
+  --paper: #e8ede9;
+  --paper-soft: #c5d1d2;
+  --paper-dim: #8b948a;
+  --paper-faint: #576c6a;
 
-  /* Accent: #c83e2b is 4.05:1 on ink, for graphics, rules and large display
-     type only. --accent-ink is 6.14:1 and is the text-safe variant. */
-  --accent: #c83e2b;
-  --accent-ink: #e2684f;
-  --accent-deep: #8f2a1d;
+  /* Eye: the only accent. 5.81:1 on void, so it is safe for text at every
+     size as well as for rules and the focus ring. */
+  --accent: #f93a7a;
+  --accent-ink: #f93a7a;
+  --accent-deep: #b0123f;
 
   /* Lines */
-  --rule: rgba(236, 234, 228, 0.14);
-  --rule-strong: rgba(236, 234, 228, 0.28);
-  --rule-faint: rgba(236, 234, 228, 0.07);
+  --rule: rgba(232, 237, 233, 0.14);
+  --rule-strong: rgba(232, 237, 233, 0.28);
+  --rule-faint: rgba(232, 237, 233, 0.07);
 
-  --focus: #e2684f;
-  --selection: rgba(200, 62, 43, 0.32);
+  --focus: #f93a7a;
+  --selection: rgba(249, 58, 122, 0.32);
 
-  /* Type */
-  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
-    sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Type: Tektur for display, Fira Code for body, interface and code. */
+  --font-display: 'Tektur', system-ui, sans-serif;
+  --font-sans: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --text-xs: 0.6875rem;
   --text-sm: 0.8125rem;
@@ -72,7 +72,8 @@
   --motion-base: 180ms;
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 
-  --radius: 2px;
+  /* Square corners. */
+  --radius: 0;
   --z-skip: 100;
 }
 
