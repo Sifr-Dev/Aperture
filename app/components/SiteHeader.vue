@@ -8,6 +8,13 @@ const isMethod = computed(() => route.path === '/method')
   <header class="site-header">
     <div class="page-shell site-header__inner">
       <NuxtLink to="/" class="wordmark">
+        <img
+          class="wordmark__mark"
+          src="/brand/mark-compact-dark.svg"
+          alt=""
+          width="59"
+          height="40"
+        />
         <span class="wordmark__name">Aperture</span>
         <span class="wordmark__meta" aria-hidden="true">Sifr / Index</span>
       </NuxtLink>
