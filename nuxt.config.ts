@@ -72,3 +72,4 @@ export default defineNuxtConfig({
     '/api/projects/**': { headers: { 'cache-control': 'public, max-age=60, s-maxage=300' } }
   }
 })
+
