@@ -219,8 +219,8 @@ CDN.
   ولا ترتيب صلة ولا تسامح مع الأخطاء المطبعية.
 - الصفائح المُولَّدة دراسات SVG حتمية، وليست تصويرًا للمشاريع.
 
-الحدود الكاملة في [docs/ar/limits.md](docs/ar/limits.md)
-([النسخة الإنجليزية](docs/limits.md)).
+الحدود الكاملة في 
+().
 
 ## المعمارية
 
@@ -249,10 +249,8 @@ scripts/
   ensure-build.mjs             البناء عند الطلب لـ Playwright
 docs/
   architecture.md              التوجيه، وحالة الرابط، ومسار التصيير، وإمكانية الوصول
-  limits.md                    حدود البيانات والتحقق والنطاق
   ar/
     architecture.md            النسخة العربية: التوجيه، وحالة الرابط، ومسار التصيير، وإمكانية الوصول
-    limits.md                  النسخة العربية: حدود البيانات والتحقق والنطاق
 ```
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/aperture/">Aperture</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>

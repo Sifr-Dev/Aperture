@@ -220,7 +220,6 @@ loopback latency rather than a CDN.
 - The generated plates are deterministic SVG studies, not depictions of the
   projects.
 
-The complete boundary is in [docs/limits.md](docs/limits.md).
 
 ## Architecture
 
@@ -249,14 +248,12 @@ scripts/
   ensure-build.mjs             builds on demand for Playwright
 docs/
   architecture.md              routing, URL state, render path, accessibility
-  limits.md                    data, verification and scope boundaries
   ar/
     architecture.md            Arabic edition of architecture.md
-    limits.md                  Arabic edition of limits.md
 ```
 
 Arabic editions of both documents live in [docs/ar/](docs/ar/):
-[architecture](docs/ar/architecture.md) and [limits](docs/ar/limits.md).
+[architecture](docs/ar/architecture.md) and .
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/aperture/">Aperture</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
 
