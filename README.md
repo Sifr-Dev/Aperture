@@ -259,4 +259,4 @@ Arabic editions of both documents live in [docs/ar/](docs/ar/):
 
 ## License
 
-MIT. See [LICENSE](./LICENSE). Copyright (c) 2026 Mohamed Salahy.
+MIT. See [LICENSE](./LICENSE). Copyright (c) 2026 Mohamed Salahi.
